@@ -1,0 +1,71 @@
+<?php
+// Step 1: Define all events in an array
+$events = [
+    ["title" => "AI Association Inauguration", "date" => "1 July", "file" => "events/inauguration.jpg", "type" => "image"],
+    ["title" => "Freshers Day 2K25", "date" => "15 Aug", "file" => "events/freshers.pdf", "type" => "pdf"],
+    ["title" => "AI in Cross Culture", "date" => "1 Sep", "file" => "events/crossculture.pdf", "type" => "pdf"],
+    ["title" => "Mime Show", "date" => "3 Oct", "file" => "events/mimeshow.pdf", "type" => "pdf"],
+    ["title" => "Clubs Inauguration", "date" => "21 Jul", "file" => "events/clubs.pdf", "type" => "pdf"],
+    ["title" => "Jamal Mohammed College - SWAP 2K25", "date" => "10 Sep", "file" => "events/swap.pdf", "type" => "pdf"],
+    ["title" => "Dhanalakshmi Srinivasan University - Strinox 2K25", "date" => "10 Sep", "file" => "events/strinox.pdf", "type" => "pdf"],
+    ["title" => "Holy Cross College - Web Fest '25", "date" => "18 Sep", "file" => "events/webfest.pdf", "type" => "pdf"],
+    ["title" => "St. Josephs College - Analytikha 25", "date" => "26 Sep", "file" => "events/analytikha.pdf", "type" => "pdf"],
+    ["title" => "Nehru Memorial College - ThinkQuest 2K25", "date" => "26 Sep", "file" => "events/thinkquest.pdf", "type" => "pdf"],
+    ["title" => "Fixathon", "date" => "17 Sep", "file" => "events/fixathon.pdf", "type" => "pdf"],
+    ["title" => "Parents Teachers Meeting", "date" => "22 Sep", "file" => "events/ptm.pdf", "type" => "pdf"],
+    ["title" => "Google Colab Workshop", "date" => "29 Sep", "file" => "events/googlecolab.pdf", "type" => "pdf"],
+    ["title" => "Fuel of Fitness: Nutritious Food", "date" => "30 Sep", "file" => "events/fitness.pdf", "type" => "pdf"],
+    ["title" => "Gender Sensitization Programme", "date" => "30 Sep", "file" => "events/gender.pdf", "type" => "pdf"],
+    ["title" => "Logo Spark", "date" => "18 Dec", "file" => "events/logospark.pdf", "type" => "pdf"],
+    ["title" => "Organising of IKS Seminar", "date" => "29 Sep", "file" => "events/iksseminar.pdf", "type" => "pdf"],
+    ["title" => "Ethical Hacking", "date" => "2 Sep", "file" => "events/hacking.pdf", "type" => "pdf"],
+    ["title" => "Outreach Class Programme", "date" => "12 Sep", "file" => "events/outreach.pdf", "type" => "pdf"]
+];
+
+// Step 2: Sort events by date (optional, if you want chronological order)
+usort($events, function($a, $b) {
+    return strtotime($a["date"]) - strtotime($b["date"]);
+});
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Department Events 2025</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: linear-gradient(to right, #f0f8ff, #e6f7ff); margin: 0; padding: 20px; }
+    h1 { text-align: center; color: #003366; margin-bottom: 30px; }
+    .event-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .event-card { background: #ffffff; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); width: 280px; text-align: center; transition: transform 0.2s; cursor: pointer; }
+    .event-card:hover { transform: scale(1.05); }
+    .event-card img { width: 100%; height: 180px; border-top-left-radius: 12px; border-top-right-radius: 12px; object-fit: cover; }
+    .event-card h3 { margin: 10px 0; color: #004080; }
+    .event-card p { font-size: 14px; color: #333; margin-bottom: 15px; }
+    .event-card a { display: block; background: #0099cc; color: white; padding: 10px; border-radius: 0 0 12px 12px; text-decoration: none; }
+    .event-card a:hover { background: #006699; }
+  </style>
+</head>
+<body>
+
+<h1>🎉 Department Events 2025 🎉</h1>
+
+<div class="event-container">
+  <?php foreach ($events as $event): ?>
+    <div class="event-card">
+      <?php if ($event["type"] == "image"): ?>
+        <img src="<?= $event["file"]; ?>" alt="<?= $event["title"]; ?>">
+      <?php else: ?>
+        <img src="events/pdficon.png" alt="PDF Icon">
+      <?php endif; ?>
+      
+      <h3><?= $event["title"]; ?></h3>
+      <p>Date: <?= $event["date"]; ?></p>
+      <a href="<?= $event["file"]; ?>" target="_blank">
+        <?= ($event["type"] == "image") ? "View Invitation" : "Open PDF"; ?>
+      </a>
+    </div>
+  <?php endforeach; ?>
+</div>
+
+</body>
+</html>

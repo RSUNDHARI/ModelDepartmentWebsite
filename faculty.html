@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Faculty - Department of AI & ML</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Faculty page specific styles */
+    .faculty-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .faculty-card {
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .faculty-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .faculty-card img {
+  width: 200px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 6px;   /* small curve, not round */
+  margin-bottom: 10px;
+}
+
+    .faculty-name {
+      font-weight: bold;
+      font-size: 18px;
+      margin: 5px 0;
+    }
+
+    .faculty-edu {
+      font-size: 14px;
+      color: #555
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-content center-header">
+    <img src="images/Ai logo.jpeg" class="logo" alt="Logo">
+    <div class="title-block">
+      <h1>Department of Artificial Intelligence </h1>
+      <p class="college-name">St.Joseph's college Trichy</p>
+    </div>
+  </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="faculty.html">Faculty</a>
+    <a href="gallery.html">Event Gallery</a>
+    <a href="Curriculam.html">Curriculam</a>
+    <a href="events.html">Events</a>
+  
+</nav>
+
+<section>
+  <h2 style="text-align:center;">Our Faculty</h2>
+
+  <div class="faculty-container">
+
+    <div class="faculty-card">
+      <img src="images/faculty1.jpeg" alt="Mr. A. Charles">
+      <p class="faculty-name">Mr. A. Charles</p>
+      <p class="faculty-edu">M.Sc., M.Phil.<br>Head of the Department</p>
+    </div>
+
+    <div class="faculty-card">
+      <img src="images/jesu.jpeg" alt="Mr. M. Jesu Doss">
+      <p class="faculty-name">Mr. M. Jesu Doss</p>
+      <p class="faculty-edu">M.Sc., B.Ed.<br>Department President</p>
+    </div>
+
+    <div class="faculty-card">
+      <img src="images/asha.jpeg" alt="Dr. J. Hirudhaya Mary Asha">
+      <p class="faculty-name">Dr. J. Hirudhaya Mary Asha</p>
+      <p class="faculty-edu">M.Sc., M.Phil., Ph.D.</p>
+    </div>
+
+    <div class="faculty-card">
+      <img src="images/faculty4.png" alt="Mr. C. Mohan Raja">
+      <p class="faculty-name">Mr. C. Mohan Raja</p>
+      <p class="faculty-edu">M.Sc., NET</p>
+    </div>
+
+    <div class="faculty-card">
+      <img src="images/faculty5.jpeg" alt="Dr. K. Mani">
+      <p class="faculty-name">Dr. K. Mani</p>
+      <p class="faculty-edu">M.Sc., M.Phil., Ph.D.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2024–2025 Department of AI & ML</p>
+</footer>
+
+</body>
+</html>
